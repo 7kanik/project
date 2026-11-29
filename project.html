@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Quiz</title>
+  <link rel="stylesheet" href="project.css">
+</head>
+<body>
+
+  <header>
+    <h1>College Quiz</h1>
+    <div class="right">
+      <span id="userName" class="hidden"></span>
+      <button id="themeBtn" onclick="changeTheme()">Dark mode</button>
+      <button id="logoutBtn" class="hidden" onclick="logout()">Log out</button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Login and register -->
+    <section id="authPage" class="page">
+      <form id="authForm" class="card" onsubmit="submitAuth(event)">
+        <div class="tabs">
+          <button type="button" id="loginTab" class="on" onclick="switchTab('login')">Log in</button>
+          <button type="button" id="registerTab" onclick="switchTab('register')">Register</button>
+        </div>
+
+        <label id="nameBox" class="hidden">Full name
+          <input type="text" id="name">
+        </label>
+        <label>Email
+          <input type="email" id="email">
+        </label>
+        <label>Password
+          <input type="password" id="pass">
+        </label>
+
+        <p id="authMsg" class="error"></p>
+        <button type="submit" id="authBtn" class="main">Log in</button>
+      </form>
+    </section>
+
+    <!-- Home -->
+    <section id="homePage" class="page hidden">
+      <h2 id="hello"></h2>
+      <p class="muted">Choose a mode and then a subject.</p>
+
+      <div class="modes">
+        <button id="examBtn" class="mode on" onclick="setMode('exam')">Exam mode<span>Answers are shown at the end</span></button>
+        <button id="practiceBtn" class="mode" onclick="setMode('practice')">Practice mode<span>Shows the answer after each question</span></button>
+      </div>
+
+      <div id="subjectList" class="subjects"></div>
+
+      <div class="two">
+        <div class="card">
+          <h3>My recent scores</h3>
+          <ul id="history"></ul>
+        </div>
+        <div class="card">
+          <h3>Leaderboard</h3>
+          <ul id="board"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiz -->
+    <section id="quizPage" class="page hidden">
+      <div class="top">
+        <strong id="subjectName"></strong>
+        <span id="streak"></span>
+        <span id="timer">00:00</span>
+      </div>
+      <div class="bar"><div id="progressFill"></div></div>
+
+      <div class="card">
+        <p id="qNumber" class="muted"></p>
+        <h2 id="qText"></h2>
+        <div id="options"></div>
+        <p id="explain" class="explain hidden"></p>
+      </div>
+
+      <div id="dots" class="dots"></div>
+
+      <div class="buttons">
+        <button id="lifelineBtn" onclick="useLifeline()">50-50</button>
+        <button id="flagBtn" onclick="toggleFlag()">Flag question</button>
+      </div>
+      <p id="quizMsg" class="error"></p>
+
+      <div class="buttons">
+        <button id="prevBtn" onclick="prev()">Previous</button>
+        <button id="nextBtn" onclick="next()">Next</button>
+        <button class="main" onclick="submitQuiz(false)">Submit Quiz</button>
+      </div>
+    </section>
+
+    <!-- Result -->
+    <section id="resultPage" class="page hidden">
+      <div class="card center">
+        <div class="score-circle" id="scoreText"></div>
+        <h2 id="resultTitle"></h2>
+        <p id="resultMsg" class="muted"></p>
+        <div id="stats" class="stats"></div>
+        <div class="buttons">
+          <button class="main" onclick="restartQuiz()">Restart Quiz</button>
+          <button onclick="showHome()">Choose another subject</button>
+        </div>
+      </div>
+
+      <h3 class="review-title">Review</h3>
+      <div id="review"></div>
+    </section>
+
+  </main>
+
+  <div id="confetti"></div>
+  <script src="project.js"></script>
+</body>
+</html>

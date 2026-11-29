@@ -1,0 +1,560 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ---------- Colors: light theme ---------- */
+body {
+  --bg-top: azure;
+  --bg-bottom: whitesmoke;
+  --card: white;
+  --text: black;
+  --muted: dimgray;
+  --line: lightgray;
+  --shadow: lightgray;
+  --main: teal;
+  --main-text: white;
+  --accent: orange;
+  --good: green;
+  --bad: crimson;
+  --light: lightcyan;
+  --good-bg: honeydew;
+  --bad-bg: mistyrose;
+
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.5;
+  background: linear-gradient(var(--bg-top), var(--bg-bottom));
+  background-attachment: fixed;
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ---------- Colors: dark theme ---------- */
+body.dark {
+  --bg-top: black;
+  --bg-bottom: darkslategray;
+  --card: darkslategray;
+  --text: white;
+  --muted: silver;
+  --line: dimgray;
+  --shadow: black;
+  --main: turquoise;
+  --main-text: black;
+  --accent: gold;
+  --good: lightgreen;
+  --bad: salmon;
+  --light: teal;
+  --good-bg: darkgreen;
+  --bad-bg: maroon;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* ---------- Header ---------- */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--main);
+  color: var(--main-text);
+  padding: 14px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-bottom: 4px solid var(--accent);
+  box-shadow: 0 3px 10px var(--shadow);
+}
+
+header h1 {
+  font-size: 1.6rem;
+  letter-spacing: 1px;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#userName {
+  font-weight: bold;
+  padding: 5px 14px;
+  border: 1px solid var(--main-text);
+  border-radius: 20px;
+}
+
+header button {
+  background: transparent;
+  color: var(--main-text);
+  border: 1px solid var(--main-text);
+  padding: 6px 14px;
+  font-size: 0.9rem;
+}
+
+header button:hover {
+  background: var(--main-text);
+  color: var(--main);
+}
+
+main {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 35px 16px 50px;
+}
+
+h2 {
+  font-size: 1.7rem;
+  margin-bottom: 6px;
+}
+
+h3 {
+  margin-bottom: 10px;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 26px;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 14px var(--shadow);
+}
+
+.center {
+  text-align: center;
+}
+
+/* ---------- Buttons ---------- */
+button {
+  font-size: 1rem;
+  font-family: inherit;
+  padding: 11px 22px;
+  border-radius: 10px;
+  border: 2px solid var(--main);
+  background: var(--card);
+  color: var(--text);
+  cursor: pointer;
+  transition: transform 0.15s, background 0.15s, border-color 0.15s;
+}
+
+button:hover {
+  background: var(--light);
+  transform: translateY(-2px);
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.main {
+  background: var(--main);
+  color: var(--main-text);
+  font-weight: bold;
+}
+
+.main:hover {
+  background: var(--main);
+  opacity: 0.85;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.error {
+  color: var(--bad);
+  text-align: center;
+  min-height: 24px;
+  margin: 8px 0;
+  font-weight: bold;
+}
+
+/* ---------- Login page ---------- */
+#authForm {
+  max-width: 420px;
+  margin: 30px auto;
+  padding: 32px;
+  border-top: 6px solid var(--accent);
+}
+
+#authForm h2 {
+  text-align: center;
+}
+
+#authForm .muted {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+label {
+  display: block;
+  margin-bottom: 14px;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 5px;
+  font-size: 1rem;
+  font-family: inherit;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg-bottom);
+  color: var(--text);
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--main);
+}
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  padding: 5px;
+  margin-bottom: 20px;
+  background: var(--bg-bottom);
+  border-radius: 12px;
+}
+
+.tabs button {
+  flex: 1;
+  border: none;
+  background: transparent;
+}
+
+.tabs button.on {
+  background: var(--main);
+  color: var(--main-text);
+  font-weight: bold;
+}
+
+#authForm .main {
+  width: 100%;
+  padding: 13px;
+}
+
+/* ---------- Home page ---------- */
+.modes {
+  display: flex;
+  gap: 14px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+.mode {
+  flex: 1;
+  min-width: 220px;
+  text-align: left;
+  padding: 16px 18px;
+  font-weight: bold;
+  border: 2px solid var(--line);
+}
+
+.mode span {
+  display: block;
+  font-weight: normal;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.mode.on {
+  background: var(--light);
+  border-color: var(--main);
+}
+
+.subjects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 26px;
+}
+
+.subject {
+  text-align: left;
+  padding: 22px 20px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border: none;
+  border-left: 8px solid var(--accent);
+  border-radius: 14px;
+  box-shadow: 0 4px 14px var(--shadow);
+}
+
+.subject:hover {
+  transform: translateY(-4px);
+}
+
+.subject span {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.85rem;
+  font-weight: normal;
+  color: var(--muted);
+}
+
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+ul {
+  list-style: none;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+li:last-child {
+  border-bottom: none;
+}
+
+/* ---------- Quiz page ---------- */
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 1.05rem;
+}
+
+#streak {
+  color: darkorange;
+  font-weight: bold;
+}
+
+#timer {
+  background: var(--main);
+  color: var(--main-text);
+  padding: 5px 16px;
+  border-radius: 20px;
+  font-weight: bold;
+}
+
+#timer.low {
+  background: var(--bad);
+  color: white;
+}
+
+.bar {
+  height: 10px;
+  background: var(--line);
+  border-radius: 10px;
+  margin-bottom: 18px;
+  overflow: hidden;
+}
+
+#progressFill {
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  border-radius: 10px;
+  transition: width 0.4s;
+}
+
+#qText {
+  font-size: 1.5rem;
+  margin: 6px 0 20px;
+}
+
+.option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 14px 18px;
+  margin-bottom: 10px;
+  border: 2px solid var(--line);
+}
+
+.option:hover {
+  border-color: var(--main);
+  transform: translateX(5px);
+}
+
+.option.selected {
+  border-color: var(--main);
+  background: var(--light);
+  font-weight: bold;
+}
+
+.option.correct {
+  border-color: var(--good);
+  background: var(--good-bg);
+  font-weight: bold;
+}
+
+.option.wrong {
+  border-color: var(--bad);
+  background: var(--bad-bg);
+}
+
+.option.removed {
+  opacity: 0.3;
+  text-decoration: line-through;
+  pointer-events: none;
+}
+
+.explain {
+  margin-top: 8px;
+  padding: 12px 16px;
+  background: var(--light);
+  border-left: 6px solid var(--accent);
+  border-radius: 10px;
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.dot {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+}
+
+.dot.answered {
+  background: var(--main);
+  color: var(--main-text);
+  border-color: var(--main);
+}
+
+.dot.flagged {
+  border: 2px dashed var(--bad);
+}
+
+.dot.current {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Result page ---------- */
+.score-circle {
+  width: 150px;
+  height: 150px;
+  margin: 0 auto 18px;
+  border: 10px solid var(--accent);
+  border-radius: 50%;
+  background: var(--light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.1rem;
+  font-weight: bold;
+}
+
+.stats {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.stat {
+  min-width: 95px;
+  padding: 12px 16px;
+  background: var(--light);
+  border-radius: 12px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.stat b {
+  display: block;
+  font-size: 1.5rem;
+  color: var(--text);
+}
+
+.review-title {
+  margin: 30px 0 12px;
+  font-size: 1.4rem;
+}
+
+.review-card {
+  border-left: 8px solid var(--bad);
+}
+
+.review-card.right {
+  border-left-color: var(--good);
+}
+
+.review-card h4 {
+  margin-bottom: 6px;
+}
+
+.review-card p {
+  margin-top: 5px;
+}
+
+.good-text {
+  color: var(--good);
+  font-weight: bold;
+}
+
+.bad-text {
+  color: var(--bad);
+  font-weight: bold;
+}
+
+/* ---------- Confetti ---------- */
+.piece {
+  position: fixed;
+  top: -20px;
+  width: 10px;
+  height: 14px;
+  z-index: 50;
+  pointer-events: none;
+  animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(105vh) rotate(720deg);
+  }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 650px) {
+  .two {
+    grid-template-columns: 1fr;
+  }
+  header {
+    padding: 12px 16px;
+  }
+  #qText {
+    font-size: 1.25rem;
+  }
+  .buttons button {
+    flex: 1;
+  }
+}
